@@ -1,12 +1,12 @@
 import {config,ownerEmail} from '../server/config.js';
-import pg from 'pg';
+import {databaseClient} from '../server/database.js';
 import {createClient} from '@supabase/supabase-js';
 export default async function handler(req,res){
  if(req.method!=='POST')return res.status(405).end();
  const token=req.headers.authorization?.replace(/^Bearer /,'');if(!token)return res.status(401).end();
  const s=createClient(config().url,config().secret,{auth:{persistSession:false,autoRefreshToken:false}});
  const {data:{user},error}=await s.auth.getUser(token);if(error||!user||!user.email_confirmed_at)return res.status(401).end();
- const c=new pg.Client({connectionString:config().database});
+ const c=databaseClient(config().database);
  try{await c.connect();await c.query('begin');await c.query('select pg_advisory_xact_lock(741205)');if(req.body?.action==='claim'){await c.query('select pg_advisory_xact_lock(741204)');if(user.email?.toLowerCase()!==ownerEmail())throw Error('Không có quyền');const locked=await c.query('select 1 from public.setup_lock limit 1');const existing=await c.query("select id from public.admins where role='super'");if(!locked.rowCount&&!existing.rowCount){await c.query("insert into public.admins(id,role) values($1,'super') on conflict(id) do update set role='super',enabled=true,must_change=false",[user.id]);await c.query('insert into public.setup_lock values(1)');}await c.query('commit');return res.json({ok:true});}const me=(await c.query('select * from public.admins where id=$1',[user.id])).rows[0];if(!me?.enabled)throw Error('Không có quyền');const {action,id,email,password}=req.body||{};
  if(action==='change'){if(typeof password!=='string'||password.length<12)throw Error('Mật khẩu tối thiểu 12 ký tự');const r=await s.auth.admin.updateUserById(user.id,{password});if(r.error)throw r.error;await c.query('update public.admins set must_change=false where id=$1',[user.id]);}
  else {if(me.role!=='super'||me.must_change)throw Error('Không có quyền');

@@ -1,3 +1,5 @@
-# Hà Lầm Smart Community 2.6
+# Hà Lầm Smart Community 2.8
 Cập nhật toàn bộ mã nguồn lên GitHub hiện tại. Giữ tích hợp Supabase trên Vercel. Không cần SETUP_TOKEN. Email chủ sở hữu mặc định là hoc.teacher@gmail.com (có thể thay bằng biến SUPER_ADMIN_EMAIL phía máy chủ). Trang chủ có nút Đăng ký Super Admin khi chưa khởi tạo. Nhập email chủ sở hữu, mở thư mời Supabase và đặt mật khẩu trong trang quản trị. Không đặt mật khẩu trước khi xác minh email. Chỉ một Super Admin được tạo; khóa khởi tạo lưu trong DB. Nếu đã khởi tạo, đăng nhập tài khoản hiện có.
 Cần tích hợp cung cấp URL, anon key, service role key và chuỗi PostgreSQL. Nếu thiếu hoặc kết nối lỗi, cần sửa tích hợp. Supabase Authentication phải cho phép URL chuyển hướng https://cdkpcaothang4.vercel.app/?admin=1 và tắt public signup. Nếu email đã tồn tại trong Auth nhưng chưa có quyền, cần xử lý riêng; không tự cấp quyền cho tài khoản chưa xác minh. Không đưa khóa bí mật lên GitHub. Chưa kiểm thử trực tuyến.
+
+V2.8: thống nhất cấu hình TLS cho ba API. Loại bỏ sslmode trong URI để pg không ghi đè cấu hình. Pooler Supabase dùng TLS mã hóa nhưng mặc định không xác minh CA để tương thích chứng chỉ tự ký. Trước khi sử dụng dữ liệu thật, đặt SUPABASE_DB_CA bằng chứng chỉ CA chính thức của Supabase để bật xác minh đầy đủ. Không tắt TLS toàn cục. Kết nối trực tiếp vẫn xác minh chứng chỉ. Chưa thử trên Vercel.
