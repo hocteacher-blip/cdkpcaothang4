@@ -1,6 +1,9 @@
-# Hà Lầm Smart Community 2.9
-Cập nhật GitHub hiện tại, giữ Supabase và Vercel. Chủ sở hữu mặc định hoc.teacher@gmail.com. Tắt public signup trong Supabase. Không cần SETUP_TOKEN.
+# Hà Lầm Smart Community V2.10
 
-Gửi mật khẩu qua email cần dịch vụ Resend: thêm RESEND_API_KEY và MAIL_FROM (địa chỉ gửi thuộc miền đã xác minh trên Resend; địa chỉ thử nghiệm chỉ gửi được đến email tài khoản Resend theo giới hạn dịch vụ). Chọn Production và redeploy. Không đưa khóa lên GitHub. Nếu thiếu cấu hình, ứng dụng báo rõ và không đổi mật khẩu. Sau khi gửi thành công, đăng nhập bằng mật khẩu tạm trong email và đổi mật khẩu. Nếu gửi lỗi có thể thử lại sau 5 phút. Không tự reset Super Admin đã kích hoạt; dùng Quên mật khẩu. Không gửi mật khẩu trong API response.
+Cập nhật toàn bộ mã nguồn lên GitHub hiện tại. Giữ kết nối Supabase/Vercel. Không cần Resend hoặc MAIL_FROM.
 
-Kết nối PostgreSQL giữ nguyên V2.8; cần SUPABASE_DB_CA chính thức để xác minh TLS Pooler trước khi dùng dữ liệu thật. Chưa kiểm thử trực tuyến hoặc build. Email chứa mật khẩu tạm có rủi ro, nên xóa thư sau khi đổi mật khẩu.
+Đăng ký Super Admin bằng email chủ sở hữu. Mở thư Reset password hoặc Accept invite do Supabase gửi, trên trang quản trị chọn Tự sinh mật khẩu, Sao chép mật khẩu, rồi Đặt / đổi mật khẩu. Đăng nhập lại bằng mật khẩu đã lưu. Nếu đã có thư cũ còn hiệu lực có thể dùng thư đó.
+
+Supabase cần cho phép redirect về https://cdkpcaothang4.vercel.app/?admin=1. Không gửi mật khẩu qua email; mật khẩu được sinh trong trình duyệt sau xác minh.
+
+Giữ các biến kết nối Supabase hiện có. Cấu hình SUPABASE_DB_CA với CA chính thức để xác minh TLS trước khi sử dụng dữ liệu thật; bản này giữ tương thích pooler của V2.9 khi chưa có CA. Chưa kiểm thử triển khai thực tế.
