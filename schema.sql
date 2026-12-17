@@ -52,3 +52,9 @@ create or replace function public.my_role() returns text language sql stable sec
 revoke all on public.admins,public.setup_lock,public.admin_audit from anon,authenticated;
 revoke execute on function public.my_role() from public,anon;
 grant execute on function public.my_role() to authenticated;
+
+grant usage on schema public to anon, authenticated;
+grant select on public.events,public.notices,public.settings to anon,authenticated;
+grant insert on public.registrations to anon,authenticated;
+grant select,update,delete on public.registrations to authenticated;
+grant insert,update,delete on public.events,public.notices,public.settings to authenticated;

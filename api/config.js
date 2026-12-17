@@ -1,0 +1,3 @@
+import pg from 'pg';
+import {config} from '../server/config.js';
+export default async function handler(req,res){res.setHeader('Cache-Control','no-store');if(req.method!=='GET')return res.status(405).end();const c=config();let setup=false;let ready=false; if(c.database&&c.secret&&c.url&&c.key){const db=new pg.Client({connectionString:c.database,connectionTimeoutMillis:5000});try{await db.connect();const t=await db.query("select to_regclass('public.setup_lock') as t");ready=t.rows[0].t?Number((await db.query('select count(*) from public.setup_lock')).rows[0].count)>0:false;setup=!ready&&!!c.token&&c.token.length>=24;}catch{}finally{await db.end().catch(()=>{})}}return res.json({url:c.url||null,key:c.key||null,setup,ready});}

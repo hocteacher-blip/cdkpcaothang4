@@ -1,11 +1,12 @@
+import {config} from '../server/config.js';
 import pg from 'pg';
 import {createClient} from '@supabase/supabase-js';
 export default async function handler(req,res){
  if(req.method!=='POST')return res.status(405).end();
  const token=req.headers.authorization?.replace(/^Bearer /,'');if(!token)return res.status(401).end();
- const s=createClient(process.env.VITE_SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+ const s=createClient(config().url,config().secret,{auth:{persistSession:false,autoRefreshToken:false}});
  const {data:{user},error}=await s.auth.getUser(token);if(error||!user||!user.email_confirmed_at)return res.status(401).end();
- const c=new pg.Client({connectionString:process.env.DATABASE_URL});
+ const c=new pg.Client({connectionString:config().database});
  try{await c.connect();await c.query('begin');await c.query('select pg_advisory_xact_lock(741205)');const me=(await c.query('select * from public.admins where id=$1',[user.id])).rows[0];if(!me?.enabled)throw Error('Không có quyền');const {action,id,email,password}=req.body||{};
  if(action==='change'){if(typeof password!=='string'||password.length<12)throw Error('Mật khẩu tối thiểu 12 ký tự');const r=await s.auth.admin.updateUserById(user.id,{password});if(r.error)throw r.error;await c.query('update public.admins set must_change=false where id=$1',[user.id]);}
  else {if(me.role!=='super'||me.must_change)throw Error('Không có quyền');
