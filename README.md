@@ -16,3 +16,9 @@ Super Admin tạo tài khoản khu phố bằng tên đăng nhập và mật kh�
 
 ## V2.13
 Super Admin tạo tối đa 5 tài khoản khu phố, kể cả tài khoản bị khóa. Giới hạn kiểm tra phía máy chủ trong giao dịch có khóa advisory hiện hữu. Không tính Super Admin. Không cần migration.
+
+## V2.14
+Admin khu phố dùng ngay mật khẩu do Super Admin cấp. API status tự bỏ cờ đổi mật khẩu cũ cho tài khoản local đang hoạt động, không thay đổi quyền super hoặc tài khoản bị khóa.
+
+## V2.15
+Admin khu phố không có giao diện tự đặt/đổi mật khẩu; API change chỉ dành cho Super Admin. Super Admin vẫn reset mật khẩu từng tài khoản.
