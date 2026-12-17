@@ -15,7 +15,7 @@ export default async function handler(req,res){
  if(locked.rowCount||superuser.rowCount){await c.query('rollback');return res.status(409).json({error:'Đã có Super Admin. Hãy đăng nhập hoặc chọn Quên mật khẩu.'});}
  await c.query('commit');stage='email';
  const s=createClient(cfg.url,cfg.secret,{auth:{persistSession:false,autoRefreshToken:false}});
- const redirectTo=(process.env.PUBLIC_SITE_URL||'https://cdkpcaothang4.vercel.app')+'/?admin=1';
+ const redirectTo='https://cdkpcaothang4.vercel.app/';
  const existing=await c.query('select id from auth.users where lower(email)=$1',[ownerEmail()]);
  let r;if(existing.rowCount){r=await s.auth.resetPasswordForEmail(ownerEmail(),{redirectTo});}else{r=await s.auth.admin.inviteUserByEmail(ownerEmail(),{redirectTo});}
  if(r.error)throw r.error;
