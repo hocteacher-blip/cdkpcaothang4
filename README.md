@@ -10,3 +10,9 @@ Giữ các biến kết nối Supabase hiện có. Cấu hình SUPABASE_DB_CA v�
 
 ## 2.11
 Liên kết xác minh luôn yêu cầu chuyển về https://cdkpcaothang4.vercel.app/ (không dùng PUBLIC_SITE_URL cũ). Dùng email mới nhất; email cũ không thay đổi. Trang nhận token tự mở quản trị. Nếu mẫu email Supabase có URL localhost cố định, cần dùng mẫu mặc định ConfirmationURL.
+
+## V2.12
+Super Admin tạo tài khoản khu phố bằng tên đăng nhập và mật khẩu (ít nhất 12 ký tự). Supabase Auth sử dụng địa chỉ nội bộ @accounts.halam.invalid, không gửi thư. Đăng nhập bằng tên ngắn; tài khoản email cũ vẫn dùng được. Quên mật khẩu khu phố: Super Admin reset. Không cần migration hay biến môi trường mới.
+
+## V2.13
+Super Admin tạo tối đa 5 tài khoản khu phố, kể cả tài khoản bị khóa. Giới hạn kiểm tra phía máy chủ trong giao dịch có khóa advisory hiện hữu. Không tính Super Admin. Không cần migration.
